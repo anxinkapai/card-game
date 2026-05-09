@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta property="og:title" content="安心卡牌 - 揭开你的选择">
+    <meta property="og:description" content="4组花色扑克牌，黑桃：身体，红桃：宗教和心灵，方块：医疗照护，梅花：家人">
+    <meta property="og:type" content="website">
+    <title>🃏 安心卡牌 - 每组只能选择一张，选定后不可更改</title>
+    <style>
+        :root {
+            --card-width: 140px;
+            --card-height: 196px;
+            --bg-color: #1a1a2e;
+            --group-bg: #16213e;
+            --text-color: #e0e0e0;
+            --gold: #d4a857;
+            --gold-light: #f0d78c;
+            --spade-color: #1a1a1a;
+            --heart-color: #c0392b;
+            --diamond-color: #c0392b;
+            --club-color: #1a1a1a;
+            --card-back-bg: #1a3a5c;
+            --card-back-pattern: #1e4570;
+            --card-back-accent: #2a5a8a;
+            --radius: 12px;
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --transition-speed: 0.5s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background: var(--bg-color);
+            background-image:
+                radial-gradient(ellipse at 50% 0%, #1e2a3a 0%, #0d1117 60%),
+                radial-gradient(ellipse at 50% 100%, #1a2230 0%, #0d1117 40%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 10px 32px;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+            width: 100%;
+            max-width: 600px;
+        }
+        .header .icon-row {
+            font-size: 36px;
+            letter-spacing: 4px;
+            margin-bottom: 2px;
+            animation: floatIcons 3s ease-in-out infinite;
+        }
+        @keyframes floatIcons {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f0d78c, #d4a857, #f0d78c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            margin: 0;
+        }
+        .header .subtitle {
+            font-size: 12px;
+            color: #888;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .hint {
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+            animation: pulseHint 2.5s ease-in-out infinite;
+        }
+        @keyframes pulseHint {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        .hint span {
+            display: inline-block;
+            animation: bounceArrow 1s ease-in-out infinite;
+        }
+        @keyframes bounceArrow {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .group {
+            background: var(--group-bg);
+            border-radius: 16px;
+            padding: 14px 10px 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: border-color 0.3s;
+        }
+        .group:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .group-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .group-header .suit-icon {
+            font-size: 28px;
+            line-height: 1;
+        }
+        .group-header .suit-label {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #ccc;
+        }
+        .suit-spade .suit-icon,
+        .suit-spade .suit-label {
+            color: #b0b8c8;
+        }
+        .suit-heart .suit-icon,
+        .suit-heart .suit-label {
+            color: #e74c3c;
+        }
+        .suit-diamond .suit-icon,
+        .suit-diamond .suit-label {
+            color: #e74c3c;
+        }
+        .suit-club .suit-icon,
+        .suit-club .suit-label {
+            color: #7f8c8d;
+        }
+
+        .cards-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .card-container {
+            width: var(--card-width);
+            height: var(--card-height);
+            perspective: 800px;
+            cursor: pointer;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+            -webkit-touch-callout: none;
+            overflow: hidden;
+            border-radius: var(--radius);
+        }
+        .card-container:active .card-inner:not(.flipped) {
+            transform: scale(0.96);
+            transition: transform 0.1s ease;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform var(--transition-speed) cubic-bezier(0.4, 0.0, 0.2, 1);
+            will-change: transform;
+            transform-origin: center center;
+        }
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .card-back {
+            background: var(--card-back-bg);
+            background-image:
+                repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 8px,
+                    rgba(255, 255, 255, 0.03) 8px,
+                    rgba(255, 255, 255, 0.03) 9px),
+                repeating-linear-gradient(90deg,
+                    transparent,
+                    transparent 8px,
+                    rgba(255, 255, 255, 0.03) 8px,
+                    rgba(255, 255, 255, 0.03) 9px),
+                radial-gradient(ellipse at 50% 50%,
+                    rgba(255, 255, 255, 0.08) 0%,
+                    transparent 50%),
+                radial-gradient(circle at 50% 50%,
+                    var(--card-back-accent) 0%,
+                    var(--card-back-bg) 45%,
+                    var(--card-back-pattern) 48%,
+                    var(--card-back-bg) 52%,
+                    var(--card-back-accent) 55%,
+                    transparent 60%),
+                linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.04) 0%,
+                    transparent 30%,
+                    transparent 70%,
+                    rgba(255, 255, 255, 0.04) 100%);
+            border: 3px solid #fff;
+            box-shadow: inset 0 0 0 4px var(--card-back-accent),
+                inset 0 0 0 6px var(--card-back-bg),
+                inset 0 0 0 8px rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+        .card-back::after {
+            content: '?';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.5);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .card-back .corner-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+        }
+        .card-back .corner-dot:nth-child(1) {
+            top: 12px;
+            left: 12px;
+        }
+        .card-back .corner-dot:nth-child(2) {
+            top: 12px;
+            right: 12px;
+        }
+        .card-back .corner-dot:nth-child(3) {
+            bottom: 12px;
+            left: 12px;
+        }
+        .card-back .corner-dot:nth-child(4) {
+            bottom: 12px;
+            right: 12px;
+        }
+
+        .card-front {
+            background: #fdfdf8;
+            background-image: linear-gradient(to bottom, #ffffff 0%, #f9f7f0 100%);
+            transform: rotateY(180deg);
+            border: 2px solid #d0c8b8;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #1a1a1a;
+            overflow: hidden;
+            word-break: break-word;
+        }
+
+        .corner-suit {
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0px;
+            color: inherit;
+        }
+        .corner-suit-bottom {
+            position: absolute;
+            bottom: 8px;
+            right: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0px;
+            transform: rotate(180deg);
+            color: inherit;
+        }
+        .card-rank {
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .suit-color-red .corner-suit,
+        .suit-color-red .corner-suit-bottom {
+            color: #c0392b;
+        }
+        .suit-color-black .corner-suit,
+        .suit-color-black .corner-suit-bottom {
+            color: #1a1a1a;
+        }
+
+        .card-front .center-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 5px 4px;
+            z-index: 1;
+            max-height: 100%;
+            overflow: hidden;
+        }
+
+        .card-front .center-content .big-suit {
+            font-size: 36px;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .card-front .center-content .card-desc {
+            font-size: 10px;
+            color: #666;
+            line-height: 1.3;
+            max-width: 100%;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+
+        .suit-color-red .big-suit {
+            color: #c0392b;
+        }
+        .suit-color-black .big-suit {
+            color: #1a1a1a;
+        }
+
+        .footer {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            outline: none;
+            font-family: inherit;
+        }
+        .btn-reset {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ccc;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+        }
+        .btn-reset:active {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: scale(0.95);
+        }
+        .btn-flip-all {
+            background: linear-gradient(135deg, #d4a857, #c8963e);
+            color: #1a1a1a;
+            border: 1.5px solid transparent;
+            box-shadow: 0 4px 14px rgba(212, 168, 87, 0.35);
+        }
+        .btn-flip-all:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 8px rgba(212, 168, 87, 0.5);
+        }
+
+        .flip-count {
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+
+        @media screen and (max-width: 380px) {
+            :root {
+                --card-width: 120px;
+                --card-height: 168px;
+            }
+            .cards-row {
+                gap: 10px;
+            }
+            .group {
+                padding: 10px 6px 12px;
+            }
+            .group-header .suit-icon {
+                font-size: 22px;
+            }
+            .group-header .suit-label {
+                font-size: 13px;
+            }
+            .corner-suit {
+                font-size: 14px;
+                top: 6px;
+                left: 8px;
+            }
+            .corner-suit-bottom {
+                font-size: 14px;
+                bottom: 6px;
+                right: 8px;
+            }
+            .card-rank {
+                font-size: 12px;
+            }
+            .card-front .center-content .big-suit {
+                font-size: 28px;
+            }
+            .card-front .center-content .card-desc {
+                font-size: 8px;
+                -webkit-line-clamp: 4;
+            }
+            .card-back::after {
+                font-size: 36px;
+            }
+            .header h1 {
+                font-size: 18px;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+
+        @media screen and (min-width: 500px) {
+            :root {
+                --card-width: 155px;
+                --card-height: 217px;
+            }
+            .cards-row {
+                gap: 20px;
+            }
+            .corner-suit {
+                font-size: 18px;
+            }
+            .corner-suit-bottom {
+                font-size: 18px;
+            }
+            .card-rank {
+                font-size: 16px;
+            }
+            .card-front .center-content .big-suit {
+                font-size: 42px;
+            }
+            .card-front .center-content .card-desc {
+                font-size: 11px;
+                -webkit-line-clamp: 4;
+            }
+        }
+
+        .card-inner.just-flipped {
+            animation: glowPulse 0.6s ease-out;
+        }
+        @keyframes glowPulse {
+            0% {
+                filter: brightness(1.5);
+            }
+            100% {
+                filter: brightness(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="icon-row">♠ ♥ ♦ ♣</div>
+        <h1>安心卡牌</h1>
+        <p class="subtitle">每组只能选择一张，选定后不可更改</p>
+    </div>
+    <p class="hint">👆 点击扑克牌选定，重置后可重新选择 <span>↑</span></p>
+
+    <div class="main-container" id="mainContainer">
+        <!-- 动态生成 -->
+    </div>
+
+    <div class="footer">
+        <button class="btn btn-flip-all" id="btnFlipAll" title="全部翻开（不受组限制）">🃏 全部翻开</button>
+        <button class="btn btn-reset" id="btnReset" title="重置所有牌，重新选择">🔄 全部重置</button>
+    </div>
+    <p class="flip-count" id="flipCount">已选定：0 / 4 组</p>
+
+    <script>
+        (function() {
+            // 配置区域 - 可修改每张牌的花色、点数与描述
+            const suitConfig = [
+                {
+                    suit: '♠', suitName: '黑桃 (身体)', suitColorClass: 'suit-color-black', suitGroupClass: 'suit-spade',
+                    cards: [
+                        { title: 'J', desc: '我想要有\n安宁舒适的\n环境' },
+                        { title: '9', desc: '我希望临终时\n保持清醒' },
+                    ]
+                },
+                {
+                    suit: '♥', suitName: '红桃 (宗教/心灵)', suitColorClass: 'suit-color-red', suitGroupClass: 'suit-heart',
+                    cards: [
+                        { title: '8', desc: '请遵照我所\n选择的宗教\n仪式' },
+                        { title: 'Q', desc: '我希望\n此生无憾' },
+                    ]
+                },
+                {
+                    suit: '♦', suitName: '方块 (医疗照护)', suitColorClass: 'suit-color-red', suitGroupClass: 'suit-diamond',
+                    cards: [
+                        { title: 'J', desc: '我想填妥医\n疗照护事前\n指示/维持生\n命治疗医嘱' },
+                        { title: 'Q', desc: '我希望参与\n自己的\n医疗决定' },
+                    ]
+                },
+                {
+                    suit: '♣', suitName: '梅花 (家人)', suitColorClass: 'suit-color-black', suitGroupClass: 'suit-club',
+                    cards: [
+                        { title: '2', desc: '希望家人\n能接受我将\n离世的事实' },
+                        { title: '3', desc: '希望家人\n尊重\n我的心愿' },
+                    ]
+                },
+            ];
+
+            const BACK_SYMBOL = '?';
+            const mainContainer = document.getElementById('mainContainer');
+            const btnFlipAll = document.getElementById('btnFlipAll');
+            const btnReset = document.getElementById('btnReset');
+            const flipCountEl = document.getElementById('flipCount');
+            let allCardContainers = [];
+            let totalGroups = suitConfig.length;
+
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = `.card-back::after { content: '${BACK_SYMBOL}'; }`;
+            document.head.appendChild(styleSheet);
+
+            function buildCards() {
+                let html = '';
+                suitConfig.forEach((group, groupIndex) => {
+                    html += `
+                <div class="group ${group.suitGroupClass}">
+                  <div class="group-header">
+                    <span class="suit-icon">${group.suit}</span>
+                    <span class="suit-label">${group.suitName}</span>
+                  </div>
+                  <div class="cards-row">
+              `;
+                    group.cards.forEach((card, cardIndex) => {
+                        const cardId = `card-${groupIndex}-${cardIndex}`;
+                        html += `
+                    <div class="card-container" data-card-id="${cardId}" data-group="${groupIndex}" data-card-index="${cardIndex}">
+                      <div class="card-inner">
+                        <div class="card-face card-back">
+                          <span class="corner-dot"></span>
+                          <span class="corner-dot"></span>
+                          <span class="corner-dot"></span>
+                          <span class="corner-dot"></span>
+                        </div>
+                        <div class="card-face card-front ${group.suitColorClass}">
+                          <div class="corner-suit">
+                            <span class="suit-symbol">${group.suit}</span>
+                            <span class="card-rank">${card.title}</span>
+                          </div>
+                          <div class="corner-suit-bottom">
+                            <span class="suit-symbol">${group.suit}</span>
+                            <span class="card-rank">${card.title}</span>
+                          </div>
+                          <div class="center-content">
+                            <span class="big-suit">${group.suit}</span>
+                            <span class="card-desc">${card.desc.replace(/\n/g, '<br>')}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                `;
+                    });
+                    html += `</div></div>`;
+                });
+                mainContainer.innerHTML = html;
+                allCardContainers = Array.from(mainContainer.querySelectorAll('.card-container'));
+                updateFlipCount();
+            }
+
+            // 核心交互：每组最多翻开一张，且翻开后锁定，不能翻回或改选其他牌
+            function flipCard(cardContainer) {
+                const cardInner = cardContainer.querySelector('.card-inner');
+                if (!cardInner) return;
+
+                const groupIndex = cardContainer.dataset.group;
+                // 获取同组所有卡片的内部元素
+                const groupCards = mainContainer.querySelectorAll(
+                    `.card-container[data-group="${groupIndex}"] .card-inner`
+                );
+                const alreadyFlipped = Array.from(groupCards).find(inner => inner.classList.contains('flipped'));
+
+                // 情况1：当前牌已翻开 → 无操作（锁定）
+                if (cardInner.classList.contains('flipped')) {
+                    return;
+                }
+
+                // 情况2：同组内已有一张牌翻开 → 不允许翻开其他牌
+                if (alreadyFlipped) {
+                    return;
+                }
+
+                // 情况3：同组内无牌翻开 → 翻开当前牌
+                cardInner.classList.add('flipped');
+                cardInner.classList.add('just-flipped');
+                setTimeout(() => cardInner.classList.remove('just-flipped'), 600);
+
+                updateFlipCount();
+            }
+
+            // 全部翻开（不受锁定限制，用于特殊需求）
+            function flipAll() {
+                allCardContainers.forEach(container => {
+                    const inner = container.querySelector('.card-inner');
+                    if (inner && !inner.classList.contains('flipped')) {
+                        inner.classList.add('flipped');
+                        inner.classList.add('just-flipped');
+                        setTimeout(() => inner.classList.remove('just-flipped'), 600);
+                    }
+                });
+                updateFlipCount();
+            }
+
+            // 重置所有牌（解除锁定）
+            function resetAll() {
+                allCardContainers.forEach(container => {
+                    const inner = container.querySelector('.card-inner');
+                    if (inner) {
+                        inner.classList.remove('flipped');
+                        inner.classList.remove('just-flipped');
+                    }
+                });
+                updateFlipCount();
+            }
+
+            // 统计有至少一张牌翻开的组数
+            function updateFlipCount() {
+                let groupsWithSelection = 0;
+                for (let i = 0; i < totalGroups; i++) {
+                    const flippedInGroup = mainContainer.querySelectorAll(
+                        `.card-container[data-group="${i}"] .card-inner.flipped`
+                    );
+                    if (flippedInGroup.length > 0) {
+                        groupsWithSelection++;
+                    }
+                }
+                const totalFlippedCards = allCardContainers.filter(c => {
+                    const inner = c.querySelector('.card-inner');
+                    return inner && inner.classList.contains('flipped');
+                }).length;
+
+                flipCountEl.textContent = `已选定：${groupsWithSelection} / ${totalGroups} 组（共${totalFlippedCards}张）`;
+                btnFlipAll.textContent = totalFlippedCards === allCardContainers.length ? '✅ 已全部翻开' : '🃏 全部翻开';
+                btnFlipAll.style.opacity = totalFlippedCards === allCardContainers.length ? '0.7' : '1';
+            }
+
+            function bindEvents() {
+                mainContainer.addEventListener('click', function(e) {
+                    let target = e.target;
+                    while (target && target !== mainContainer) {
+                        if (target.classList.contains('card-container')) {
+                            flipCard(target);
+                            return;
+                        }
+                        target = target.parentElement;
+                    }
+                });
+
+                mainContainer.addEventListener('touchend', function(e) {
+                    let target = e.target;
+                    while (target && target !== mainContainer) {
+                        if (target.classList.contains('card-container')) {
+                            e.preventDefault();
+                            flipCard(target);
+                            return;
+                        }
+                        target = target.parentElement;
+                    }
+                }, { passive: false });
+
+                btnFlipAll.addEventListener('click', (e) => { e.preventDefault(); flipAll(); });
+                btnFlipAll.addEventListener('touchend', (e) => { e.preventDefault(); flipAll(); });
+                btnReset.addEventListener('click', (e) => { e.preventDefault(); resetAll(); });
+                btnReset.addEventListener('touchend', (e) => { e.preventDefault(); resetAll(); });
+
+                document.addEventListener('keydown', function(e) {
+                    if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && document.activeElement === document.body) {
+                        resetAll();
+                    } else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && document.activeElement === document.body) {
+                        flipAll();
+                    }
+                });
+            }
+
+            function init() {
+                buildCards();
+                bindEvents();
+                console.log('🃏 安心卡牌已锁定 - 每组仅可选一张，重置后重新选择');
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
